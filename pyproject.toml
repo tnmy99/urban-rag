@@ -13,6 +13,8 @@ ignore = [
 
 [tool.ruff.format]
 quote-style = "double"
+# ruff 0.17 also formats python fenced blocks inside Markdown; docs stay hand-written
+exclude = ["*.md"]
 
 [tool.mypy]
 python_version = "3.12"

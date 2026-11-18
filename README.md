@@ -247,16 +247,14 @@ urban-rag/
 ├── tests/                       # pytest: manifest contract, repo hygiene
 ├── notebooks/                   # Development notebooks (Lightning.ai)
 │
-├── data/                        # Assets (gitignored, fetched separately)
+├── data/                        # Assets (gitignored except the manifest)
 │   ├── embeddings/
-│   │   ├── embeddings.pt
+│   │   ├── embeddings.pt       # fetched, ~573 MB
 │   │   └── metadata.json       # committed: the 738-page manifest
-│   └── page_images/
+│   └── page_images/            # fetched, 738 PNGs
 │
 └── docs/
-    ├── EMBEDDING.md             # Embed your own PDFs
-    ├── SETUP.md                 # Detailed setup guide
-    └── PERFORMANCE_AUDIT_V21.md # Retrieval performance notes
+    └── EMBEDDING.md             # Embed your own PDFs
 ```
 
 ---

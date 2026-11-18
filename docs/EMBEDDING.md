@@ -63,7 +63,6 @@ Or modify the notebook to use a different path.
 **Cell 2:** Verify GPU
 ```python
 import torch
-
 print(f"CUDA available: {torch.cuda.is_available()}")
 print(f"GPU: {torch.cuda.get_device_name(0)}")
 ```
@@ -117,7 +116,6 @@ Google Colab provides free GPU access (T4, 15GB VRAM). Slightly less powerful th
 
 ```python
 from google.colab import files
-
 uploaded = files.upload()  # Select your PDFs
 ```
 
@@ -205,10 +203,10 @@ In `embed_docs.ipynb`, modify this section:
 
 ```python
 pdf_files = [
-    "swm_2016.pdf",  # Replace with your PDFs
+    "swm_2016.pdf",           # Replace with your PDFs
     "urdpfi_vol1.pdf",
     "urdpfi_vol2.pdf",
-    "nbc_2016.pdf",  # Add new documents
+    "nbc_2016.pdf",           # Add new documents
     "delhi_master_plan.pdf",
 ]
 ```
@@ -228,9 +226,9 @@ DPI = 100  # Faster, smaller files
 If you run out of memory, reduce batch size:
 
 ```python
-BATCH_SIZE = 2  # Safer for 16GB VRAM
-BATCH_SIZE = 4  # Works on 24GB VRAM
-BATCH_SIZE = 8  # For 40GB+ VRAM
+BATCH_SIZE = 2   # Safer for 16GB VRAM
+BATCH_SIZE = 4   # Works on 24GB VRAM
+BATCH_SIZE = 8   # For 40GB+ VRAM
 ```
 
 ---
@@ -282,7 +280,7 @@ gc.collect()
 
 **Solution:** Use SDPA instead
 ```python
-attn_implementation = "sdpa"  # PyTorch's native attention
+attn_implementation="sdpa"  # PyTorch's native attention
 ```
 
 ### "PyMuPDF (fitz) import error"
@@ -359,13 +357,12 @@ After embedding, verify:
 
 ```python
 # Check embeddings shape
-data = torch.load("embeddings.pt")
+data = torch.load('embeddings.pt')
 print(f"Shape: {data.shape}")  # Should be [num_pages, 256, 320]
 
 # Check metadata count
 import json
-
-with open("metadata.json") as f:
+with open('metadata.json') as f:
     meta = json.load(f)
 print(f"Pages: {len(meta)}")  # Should match num_pages
 ```
@@ -389,8 +386,8 @@ Embed only new documents, then concatenate:
 
 ```python
 # Load existing
-existing = torch.load("embeddings.pt")
-existing_meta = json.load(open("metadata.json"))
+existing = torch.load('embeddings.pt')
+existing_meta = json.load(open('metadata.json'))
 
 # Embed new docs
 new_embeddings = embed_documents(new_pdfs)
@@ -401,8 +398,8 @@ combined = torch.cat([existing, new_embeddings])
 combined_meta = existing_meta + new_meta
 
 # Save
-torch.save(combined, "embeddings.pt")
-json.dump(combined_meta, open("metadata.json", "w"))
+torch.save(combined, 'embeddings.pt')
+json.dump(combined_meta, open('metadata.json', 'w'))
 ```
 
 **Pros:** Faster for incremental additions

@@ -44,8 +44,7 @@ public-facing description and must stay accurate when behaviour changes.
 - `src/api.py` - FastAPI sketch; the query and upload endpoints are not implemented.
 - `scripts/embed.py` - PDF to embeddings, adaptive DPI page classifier.
 - `data/embeddings/metadata.json` - the 738-page manifest; committed, small, authoritative.
-- `docs/` - embedding guide, setup, performance audit.
-- `meta/` - repository workflow and structure notes from the original build.
+- `docs/EMBEDDING.md` - how to embed your own PDFs (GPU, ColQwen, Lightning/Colab).
 
 ## Model and corpus
 
