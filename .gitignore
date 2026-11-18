@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Data files (too large for Git)
+data/embeddings/*.pt
+data/page_images/
+data/chroma_db/
+pdfs/
+
+# Keep directory structure
+!data/.gitkeep
+!data/embeddings/.gitkeep
+!data/page_images/.gitkeep
+
+# Model cache
+.cache/
+
+# Logs
+*.log
+logs/
+
+# Tool caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/

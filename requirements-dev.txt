@@ -1,0 +1,6 @@
+# Development and gate tooling only. The runtime stack is in requirements.txt.
+ruff>=0.17.4
+mypy>=2.4.1
+pytest>=8.0
+# Optional: only needed to download the index
+gdown>=5.2
