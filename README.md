@@ -46,8 +46,8 @@ Planning documents contain tables, diagrams, flowcharts, and color-coded maps. T
 **Total**: 738 pages indexed. `data/embeddings/metadata.json` is the manifest and
 must agree with this number.
 
-The source PDFs total 3,047 pages (adding NBC's 2,258), but only the three documents
-above are embedded in the shipped index.
+The source PDFs also include NBC (2,258 pages), but only the three documents above are
+embedded in the shipped index.
 
 ---
 
