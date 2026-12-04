@@ -46,3 +46,6 @@ logs/
 .ruff_cache/
 .mypy_cache/
 .pytest_cache/
+
+# Research notes (kept on disk, not in history)
+research/
