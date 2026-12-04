@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Fail if any tracked source file reaches the 1000-line cap.
 
-Tanmay's rule: no source file may reach 1000 lines. Split at a module
-boundary before it gets there; this gate enforces the cap in CI and in the
-pre-commit hook, because a prompt rule loses after 40 turns.
+Hard rule: no source file may reach 1000 lines. Split at a module boundary
+before it gets there; this gate enforces the cap in the pre-commit hook.
 """
 
 from __future__ import annotations
