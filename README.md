@@ -2,7 +2,7 @@
 
 **Visual document retrieval system for Indian urban planning regulations**
 
-Query planning documents (NBC, URDPFI, SWM) using state-of-the-art multimodal AI. Get accurate answers with precise page citations.
+Query URDPFI and SWM planning documents using multimodal AI. Get answers with precise page citations.
 
 > **Status:** this is the v2.0.0 build (Jan 2026), recovered on 2026-11-18. The code is frozen
 > and has not been re-run since; the shipped index covers the 738 pages listed below. A later
