@@ -4,9 +4,8 @@
 
 Query URDPFI and SWM planning documents using multimodal AI. Get answers with precise page citations.
 
-> **Status:** this is the v2.0.0 build (Jan 2026), recovered on 2026-11-18. The code is frozen
-> and has not been re-run since; the shipped index covers the 738 pages listed below. A later
-> rewrite (Qdrant, hybrid retrieval, web demo) is archived separately and is not part of this repo.
+> **Status:** v2.0.0 (Jan 2026). The shipped index covers the 738 pages listed below; the
+> code is unchanged since this build.
 
 ---
 
@@ -30,7 +29,7 @@ The system:
 - **Vector DB**: ChromaDB (patch-level indexing with MaxSim reranking)
 - **Retrieval**: Two-stage pipeline (Multi-Query Expansion + MaxSim late interaction)
 - **VLM**: Gemini 3.0 Flash / 2.5 Flash (Google AI Studio API)
-- **Deployment**: Cloud GPU ready with API endpoints
+- **API**: FastAPI sketch (endpoints not wired)
 
 **Why visual RAG?**  
 Planning documents contain tables, diagrams, flowcharts, and color-coded maps. Traditional OCR destroys spatial layout and visual context. Our system embeds entire page images, preserving all visual information.
@@ -221,7 +220,6 @@ User Query → ColQwen Encoding → ChromaDB Multi-Query Expansion → MaxSim Re
 ```
 urban-rag/
 ├── README.md                    # This file
-├── AGENTS.md                    # Project rules, commands, state
 ├── requirements.txt             # Runtime dependencies
 ├── requirements-dev.txt         # Gate tooling (ruff, mypy, pytest, gdown)
 ├── cli.py                       # Command-line interface
@@ -285,15 +283,6 @@ urban-rag/
 
 ---
 
-### Citing This Work
-
-If you use this system in your research, please cite:
-
-```
-Tanmay Choudhary.  "Visual RAG for Urban Planning Documents."
-GitHub: https://github.com/tnmy99/urban-rag
-```
-
 ### Development Documentation
 
 See `docs/EMBEDDING.md` to embed new documents:
@@ -354,16 +343,3 @@ Contributions welcome! Areas of interest:
 - **Gemini** by Google for vision-language generation
 - **Lightning.ai** for GPU compute
 - **ChromaDB** for efficient patch-level vector search
-
----
-## Citation
-
-If you use this work in academic research, please cite:
-```bibtex
-@software{choudhary2026urbanrag,
-  author = {Choudhary, Tanmay},
-  title = {Urban Planning RAG: Visual Retrieval for Indian Planning Documents},
-  year = {2026},
-  url = {https://github.com/tnmy99/urban-rag}
-}
-```
